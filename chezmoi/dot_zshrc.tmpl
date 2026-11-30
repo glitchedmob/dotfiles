@@ -34,6 +34,7 @@ fi
 {{ if eq .chezmoi.os "linux" }}
 export PATH="/usr/local/go/bin:$PATH"
 {{ end }}
+alias neofetch='neowofetch'
 alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
 
 PROMPT="${PROMPT}"$'\n''$ '
