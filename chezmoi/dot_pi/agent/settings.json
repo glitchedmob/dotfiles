@@ -1,7 +1,7 @@
 {
   "theme": "dark",
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.1-sol",
+  "defaultProvider": "openai",
+  "defaultModel": "gpt-6.2-sol",
   "defaultThinkingLevel": "high",
   "hideThinkingBlock": false,
   "tuiMode": "regular",
@@ -10,16 +10,21 @@
     "hyperlinks": true
   },
   "enabledModels": [
-    "openai-codex/gpt-5.6-terra",
-    "openai-codex/gpt-6-astra",
-    "openai-codex/gpt-6.1-sol"
+    "openai/gpt-6.2-astra",
+    "openai/gpt-6.2-sol",
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6-luna"
   ],
   "defaultTools": ["+codemode"],
   "packages": [
     "npm:pi-web-access@0.32.0",
     "npm:@tintinweb/pi-subagents@0.21.0"
   ],
-  "lastChangelogVersion": "1.0.0",
   "cacheWarming": "idle",
-  "showCacheMissNotices": true
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  }
 }
