@@ -62,11 +62,9 @@ cask "shottr"
 cask "bartender"
 cask "alt-tab"
 cask "istat-menus"
-cask "parallels"
 cask "docker-desktop"
 cask "karabiner-elements"
 cask "cloudflare-warp"
-cask "private-internet-access"
 cask "tailscale-app"
 
 mas "Pure Paste", id: 1611378436
