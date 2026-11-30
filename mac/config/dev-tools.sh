@@ -135,16 +135,14 @@ fi
 
 echo ""
 echo "--- .NET ---"
-DOTNET_VERSION="10.0.200"
 export PATH="/usr/local/share/dotnet:$PATH"
 
 dotnet_sdk_installed() {
-    dotnet --list-sdks 2>/dev/null | awk -v version="$DOTNET_VERSION" \
-        '$1 == version { found = 1 } END { exit !found }'
+    dotnet --list-sdks 2>/dev/null | grep -q '^[0-9]'
 }
 
 if dotnet_sdk_installed; then
-    echo "✓ .NET SDK $DOTNET_VERSION already installed"
+    echo "✓ .NET SDK already installed"
 else
     ARCH=$(uname -m)
     if [ "$ARCH" = "arm64" ]; then
@@ -156,11 +154,21 @@ else
         exit 0
     fi
 
+    DOTNET_VERSION=$(curl -fsSL "https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json" | python3 -c '
+import json, sys
+versions = [
+    release["latest-sdk"]
+    for release in json.load(sys.stdin)["releases-index"]
+    if release.get("support-phase") in ("active", "maintenance")
+    and "-" not in release["latest-sdk"]
+]
+print(max(versions, key=lambda version: tuple(map(int, version.split(".")))))
+')
     DOTNET_PKG="dotnet-sdk-${DOTNET_VERSION}-osx-${DOTNET_ARCH}.pkg"
-    DOTNET_URL="https://dotnetcli.azureedge.net/dotnet/Sdk/${DOTNET_VERSION}/${DOTNET_PKG}"
+    DOTNET_URL="https://builds.dotnet.microsoft.com/dotnet/Sdk/${DOTNET_VERSION}/${DOTNET_PKG}"
 
-    echo "Downloading .NET SDK ${DOTNET_VERSION} (${DOTNET_ARCH})..."
-    curl -sSL -o "/tmp/${DOTNET_PKG}" "${DOTNET_URL}"
+    echo "Downloading latest stable .NET SDK ${DOTNET_VERSION} (${DOTNET_ARCH})..."
+    curl -fsSL -o "/tmp/${DOTNET_PKG}" "${DOTNET_URL}"
 
     echo "Installing .NET SDK (requires sudo)..."
     sudo installer -pkg "/tmp/${DOTNET_PKG}" -target /
@@ -168,11 +176,11 @@ else
     rm "/tmp/${DOTNET_PKG}"
 
     if ! dotnet_sdk_installed; then
-        echo "ERROR: .NET SDK ${DOTNET_VERSION} was not found after installation" >&2
+        echo "ERROR: no .NET SDK was found after installation" >&2
         exit 1
     fi
 
-    echo "✓ .NET SDK ${DOTNET_VERSION} installed"
+    echo "✓ .NET SDK installed"
 fi
 
 echo ""
