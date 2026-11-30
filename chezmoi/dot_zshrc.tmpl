@@ -27,6 +27,7 @@ export PATH="$HOME/.pub-cache/bin:$PATH"
 export PATH="$HOME/.opencode/bin:$PATH"
 export PATH="$HOME/.lmstudio/bin:$PATH"
 {{ if eq .chezmoi.os "darwin" }}
+export PATH="/usr/local/share/dotnet:$PATH"
 if command -v brew >/dev/null 2>&1; then
   export PATH="$(brew --prefix rustup)/bin:$PATH"
 fi

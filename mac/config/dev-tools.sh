@@ -136,7 +136,14 @@ fi
 echo ""
 echo "--- .NET ---"
 DOTNET_VERSION="10.0.200"
-if command -v dotnet &>/dev/null && [ "$(dotnet --version 2>/dev/null)" = "$DOTNET_VERSION" ]; then
+export PATH="/usr/local/share/dotnet:$PATH"
+
+dotnet_sdk_installed() {
+    dotnet --list-sdks 2>/dev/null | awk -v version="$DOTNET_VERSION" \
+        '$1 == version { found = 1 } END { exit !found }'
+}
+
+if dotnet_sdk_installed; then
     echo "✓ .NET SDK $DOTNET_VERSION already installed"
 else
     ARCH=$(uname -m)
@@ -159,6 +166,11 @@ else
     sudo installer -pkg "/tmp/${DOTNET_PKG}" -target /
 
     rm "/tmp/${DOTNET_PKG}"
+
+    if ! dotnet_sdk_installed; then
+        echo "ERROR: .NET SDK ${DOTNET_VERSION} was not found after installation" >&2
+        exit 1
+    fi
 
     echo "✓ .NET SDK ${DOTNET_VERSION} installed"
 fi
