@@ -35,7 +35,7 @@ brew update
 # Install 1Password
 echo "Installing 1Password..."
 brew install --cask 1password
-brew install 1password-cli
+brew install --cask 1password-cli
 echo "✓ 1Password installed"
 
 echo ""

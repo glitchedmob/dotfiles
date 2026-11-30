@@ -42,6 +42,7 @@ brew "uv"
 
 cask "font-roboto-mono-nerd-font"
 
+cask "1password-cli"
 cask "codex"
 cask "gcloud-cli"
 cask "ghostty"
