@@ -13,11 +13,18 @@
     "openai/gpt-6.2-astra",
     "openai/gpt-6.2-sol",
     "openai/gpt-6.1-terra",
-    "openai/gpt-6-luna"
+    "openai/gpt-6-luna",
+    "claude-bridge/claude-opus-5-5",
+    "claude-bridge/claude-sonnet-5-5",
+    "claude-bridge/claude-fable-5-2",
+    "claude-bridge/claude-haiku-5-5"
   ],
-  "defaultTools": ["+codemode"],
+  "defaultTools": [
+    "+codemode"
+  ],
   "packages": [
-    "npm:pi-web-access@0.32.0"
+    "npm:pi-web-access@0.32.0",
+    "npm:pi-claude-bridge@0.13.1"
   ],
   "cacheWarming": "idle",
   "notices": {
@@ -25,5 +32,10 @@
     "cacheWarming": true,
     "compactionCosts": true,
     "reasoningDrops": true
-  }
+  },
+  "lastChangelogVersion": "1.7.0",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access@0.32.0\",\"scope\":\"user\"}": "0.32.0"
+  },
+  "deviceId": "09941dbd-72ab-4d7c-8743-c722104012d1"
 }
