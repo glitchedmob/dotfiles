@@ -1,8 +1,9 @@
 {
   "provider": "openai",
   "openaiSearchProviders": [
-    "openai-codex"
+    "openai"
   ],
+  "openaiUseProviderBaseUrl": true,
   "geminiApiKey": "!op read 'op://Private/Gemini API Key/password'",
   "workflow": "none",
   "allowBrowserCookies": false,
