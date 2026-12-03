@@ -15,6 +15,19 @@ set -e
 echo "=== Dev Tools Setup ==="
 
 echo ""
+echo "--- Rustup ---"
+if [ -x "${CARGO_HOME:-$HOME/.cargo}/bin/rustup" ]; then
+    echo "✓ Rustup already installed"
+else
+    echo "Installing Rustup..."
+    (
+        set -o pipefail
+        curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs |
+            sh -s -- -y --no-modify-path
+    )
+fi
+
+echo ""
 echo "--- nvm ---"
 if [ ! -d "$HOME/.nvm" ]; then
     echo "Installing nvm..."
