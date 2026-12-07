@@ -50,6 +50,17 @@ else
 fi
 
 echo ""
+echo "--- pnpm ---"
+export PNPM_HOME="$HOME/.local/share/pnpm"
+export PATH="$PNPM_HOME/bin:$PATH"
+if command -v pnpm &>/dev/null; then
+    echo "✓ pnpm already installed"
+else
+    echo "Installing pnpm..."
+    curl -fsSL https://get.pnpm.io/install.sh | PNPM_NO_MODIFY_PATH=1 sh -
+fi
+
+echo ""
 echo "--- Pi ---"
 if command -v npm &>/dev/null; then
     echo "Installing Pi..."

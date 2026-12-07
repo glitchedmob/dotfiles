@@ -20,6 +20,8 @@ if command -v rbenv >/dev/null 2>&1; then
 fi
 
 export PATH="$HOME/.local/bin:$PATH"
+export PNPM_HOME="$HOME/.local/share/pnpm"
+export PATH="$PNPM_HOME/bin:$PATH"
 export PATH="$HOME/.dotnet/tools:$PATH"
 export PATH="$HOME/go/bin:$PATH"
 export PATH="$HOME/.flutter/bin:$PATH"
