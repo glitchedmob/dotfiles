@@ -1,3 +1,6 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Sets the keys below and keeps everything else Pi writes (changelog versions, deviceId, etc.). */ -}}
+{{- $managed := `
 {
   "theme": "dark",
   "defaultProvider": "openai",
@@ -32,10 +35,14 @@
     "cacheWarming": true,
     "compactionCosts": true,
     "reasoningDrops": true
-  },
-  "lastChangelogVersion": "1.7.0",
-  "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access@0.32.0\",\"scope\":\"user\"}": "0.32.0"
-  },
-  "deviceId": "09941dbd-72ab-4d7c-8743-c722104012d1"
+  }
 }
+` | fromJson -}}
+{{- $current := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $current = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- range $key, $value := $managed -}}
+{{-   $current = set $current $key $value -}}
+{{- end -}}
+{{- toPrettyJson $current }}
