@@ -4,7 +4,7 @@
 {
   "theme": "dark",
   "defaultProvider": "openai",
-  "defaultModel": "gpt-6.2-sol",
+  "defaultModel": "gpt-6.3-astra",
   "defaultThinkingLevel": "high",
   "hideThinkingBlock": false,
   "tuiMode": "regular",
@@ -13,7 +13,7 @@
     "hyperlinks": true
   },
   "enabledModels": [
-    "openai/gpt-6.2-astra",
+    "openai/gpt-6.3-astra",
     "openai/gpt-6.2-sol",
     "openai/gpt-6.1-terra",
     "openai/gpt-6-luna",
