@@ -111,7 +111,7 @@ else
 fi
 
 echo ""
-echo "--- tenv (Terraform/OpenTofu) ---"
+echo "--- tenv (Terraform/OpenTofu/Terragrunt) ---"
 if command -v tenv &>/dev/null; then
     if tofu version &>/dev/null; then
         echo "✓ OpenTofu already installed"
@@ -128,8 +128,16 @@ if command -v tenv &>/dev/null; then
         tenv terraform install latest
         tenv terraform use latest
     fi
+
+    if terragrunt --version &>/dev/null; then
+        echo "✓ Terragrunt already installed"
+    else
+        echo "Installing latest Terragrunt..."
+        tenv terragrunt install latest
+        tenv terragrunt use latest
+    fi
 else
-    echo "tenv not found, skipping Terraform/OpenTofu install"
+    echo "tenv not found, skipping Terraform/OpenTofu/Terragrunt install"
 fi
 
 echo ""
