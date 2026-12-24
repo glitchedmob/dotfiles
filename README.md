@@ -16,5 +16,11 @@ your toolchains and Cargo data.
 
 ## Pi
 
-Pi uses built-in MCP and codemode. The web access package is pinned in
-`chezmoi/dot_pi/agent/settings.json`.
+Pi uses built-in MCP and codemode. Configure MCP servers separately on each
+machine in `~/.pi/agent/mcp.json` and `~/.mcporter/mcporter.json`. Chezmoi
+leaves both files alone.
+
+`chezmoi/dot_pi/agent/modify_settings.json` pins the Pi packages. To skip
+Claude Bridge and its models on one machine, set `disablePiClaude = true`
+under `[data]` in `~/.config/chezmoi/chezmoi.toml`, then run
+`chezmoi apply ~/.pi/agent/settings.json`.
