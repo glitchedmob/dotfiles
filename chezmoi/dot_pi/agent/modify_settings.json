@@ -16,18 +16,13 @@
     "openai/gpt-6.3-astra",
     "openai/gpt-6.2-sol",
     "openai/gpt-6.1-terra",
-    "openai/gpt-6-luna",
-    "claude-bridge/claude-opus-5-5",
-    "claude-bridge/claude-sonnet-5-5",
-    "claude-bridge/claude-fable-5-2",
-    "claude-bridge/claude-haiku-5-5"
+    "openai/gpt-6-luna"
   ],
   "defaultTools": [
     "+codemode"
   ],
   "packages": [
-    "npm:pi-web-access@0.32.0",
-    "npm:pi-claude-bridge@0.13.1"
+    "npm:pi-web-access"
   ],
   "cacheWarming": "idle",
   "notices": {
@@ -38,6 +33,15 @@
   }
 }
 ` | fromJson -}}
+{{- if not (index . "disablePiClaude") -}}
+{{-   $managed = set $managed "packages" (append $managed.packages "npm:pi-claude-bridge") -}}
+{{-   $managed = set $managed "enabledModels" (concat $managed.enabledModels (list
+        "claude-bridge/claude-opus-5-5"
+        "claude-bridge/claude-sonnet-5-5"
+        "claude-bridge/claude-fable-5-2"
+        "claude-bridge/claude-haiku-5-5"
+      )) -}}
+{{- end -}}
 {{- $current := dict -}}
 {{- if trim .chezmoi.stdin -}}
 {{-   $current = fromJson .chezmoi.stdin -}}

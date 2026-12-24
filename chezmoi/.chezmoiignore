@@ -1,1 +1,3 @@
-.pi/agent/extensions/fabric-local-files/node_modules
+.pi/agent/extensions/fabric-local-files
+.pi/agent/mcp*.json*
+.mcporter

@@ -1,2 +1,4 @@
 .DS_Store
 node_modules/
+/chezmoi/dot_pi/agent/*mcp*.json*
+/chezmoi/dot_mcporter/
