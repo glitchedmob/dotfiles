@@ -20,9 +20,7 @@ Pi uses built-in MCP and codemode. Configure MCP servers separately on each
 machine in `~/.pi/agent/mcp.json` and `~/.mcporter/mcporter.json`. Chezmoi
 leaves both files alone.
 
-Pi extensions follow the latest npm releases. When Pi is available, `chezmoi apply`
-and `chezmoi apply ~/.pi` run `pi update --extensions` after writing settings.
-Run that command directly to update extensions between applies.
+Pi extension versions are unpinned. Run `pi update --extensions` to update them.
 
 To skip Claude Bridge and its models on one machine, set `disablePiClaude = true`
 under `[data]` in `~/.config/chezmoi/chezmoi.toml`, then run
