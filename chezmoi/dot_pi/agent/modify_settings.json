@@ -22,7 +22,7 @@
     "+codemode"
   ],
   "packages": [
-    "npm:pi-web-access@0.32.0"
+    "npm:pi-web-access"
   ],
   "cacheWarming": "idle",
   "notices": {
@@ -34,7 +34,7 @@
 }
 ` | fromJson -}}
 {{- if not (index . "disablePiClaude") -}}
-{{-   $managed = set $managed "packages" (append $managed.packages "npm:pi-claude-bridge@0.13.1") -}}
+{{-   $managed = set $managed "packages" (append $managed.packages "npm:pi-claude-bridge") -}}
 {{-   $managed = set $managed "enabledModels" (concat $managed.enabledModels (list
         "claude-bridge/claude-opus-5-5"
         "claude-bridge/claude-sonnet-5-5"
