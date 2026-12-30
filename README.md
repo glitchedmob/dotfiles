@@ -21,7 +21,3 @@ machine in `~/.pi/agent/mcp.json` and `~/.mcporter/mcporter.json`. Chezmoi
 leaves both files alone.
 
 Pi extension versions are unpinned. Run `pi update --extensions` to update them.
-
-To skip Claude Bridge and its models on one machine, set `disablePiClaude = true`
-under `[data]` in `~/.config/chezmoi/chezmoi.toml`, then run
-`chezmoi apply ~/.pi/agent/settings.json`.
